@@ -1,0 +1,106 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c15e9c86-92e2-4109-8dc3-99705bdeba7d",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "startMusic",
+        "id": "spotify:playlist:1M9IkKHxaMzgTrV88mtKzz"
+      },
+      "type": "n8n-nodes-base.spotify",
+      "typeVersion": 1,
+      "position": [
+        144,
+        48
+      ],
+      "id": "83d8d9e4-e86a-477c-819f-bb106f55c7f8",
+      "name": "Start music on the player",
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "nvZVKa5eiv0LC4AB",
+          "name": "Spotify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "block",
+        "blockId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        }
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        352,
+        48
+      ],
+      "id": "e4d57a11-3132-4daa-b217-571d26eb6137",
+      "name": "Append a block"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Start music on the player",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start music on the player": {
+      "main": [
+        [
+          {
+            "node": "Append a block",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "9716e4fb-4412-406d-9014-b6e4db8cbd0f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9f20f1468014218ca353a14a41aefb96a7e020de0021038981cc81fd3a8da861"
+  },
+  "id": "rJTX0GjpkpqUs0IG",
+  "tags": [
+    {
+      "name": "n8n first project",
+      "id": "S64tIPMe3p6YdoHP",
+      "createdAt": "2025-10-06T21:02:24.184Z",
+      "updatedAt": "2025-10-06T21:02:24.184Z"
+    }
+  ]
+}
